@@ -5,6 +5,7 @@ from dotenv import load_dotenv
 from google import genai
 import re
 import os
+import secrets
 
 
 # ==========================================
@@ -22,7 +23,9 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 app = Flask(__name__)
 
-app.secret_key = "cybershield-secret-key"
+# Never hard-code the session signing key. Set FLASK_SECRET_KEY in production;
+# without it a random per-process key is used (sessions reset on restart).
+app.secret_key = os.getenv("FLASK_SECRET_KEY") or secrets.token_hex(32)
 
 bcrypt = Bcrypt(app)
 
@@ -570,6 +573,7 @@ if __name__ == "__main__":
 
     app.run(
 
-        debug=True
+        # Debug mode exposes an interactive debugger; enable it only on purpose.
+        debug=os.getenv("FLASK_DEBUG", "0") == "1"
 
     )
