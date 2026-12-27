@@ -290,6 +290,7 @@ pip install -r requirements.txt
 Create a .env file:
 
 GEMINI_API_KEY=your_api_key_here
+FLASK_SECRET_KEY=a_long_random_value   # python -c "import secrets; print(secrets.token_hex(32))"
 
 Do not upload the .env file to GitHub.
 
